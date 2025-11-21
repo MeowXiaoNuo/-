@@ -1,0 +1,547 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.7;
+    color: #222;
+    background: #f5f6fa;
+}
+
+/* 欢迎页样式 */
+.welcome-overlay {
+    position: fixed;
+    z-index: 3000; /* 确保在最顶层 */
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000; /* 背景色，在图片加载前或无法加载时显示 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+}
+.welcome-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none; /* 隐藏后禁用事件 */
+}
+
+.welcome-bg {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover; /* 确保图片覆盖整个容器，可能裁剪 */
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    filter: brightness(0.7); /* 略微变暗，突出按钮 */
+}
+
+.welcome-btn {
+    position: relative;
+    z-index: 2; /* 确保在图片上方 */
+    margin-top: 0;
+    padding: 1.2rem 3.5rem;
+    font-size: 1.8rem; /* 字体更大更醒目 */
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(90deg, #4CAF50 60%, #2196F3 100%);
+    border: none;
+    border-radius: 32px;
+    box-shadow: 0 4px 24px rgba(33,150,243,0.3); /* 更明显的阴影 */
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    letter-spacing: 2px; /* 增加字间距 */
+}
+.welcome-btn:hover {
+    background: linear-gradient(90deg, #2196F3 0%, #4CAF50 100%);
+    transform: scale(1.08); /* 稍微放大 */
+    box-shadow: 0 6px 36px rgba(33,150,243,0.4); /* 阴影更深 */
+}
+
+
+/* 导航栏样式 */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 8%;
+    background: #222;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    min-height: 60px;
+}
+
+.logo {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    padding: 0.5rem 1.5rem;
+    margin: 0 0.5rem;
+    font-size: 1.1rem;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    background: #4CAF50;
+    color: #fff;
+}
+
+/* 英雄区域样式 */
+.hero {
+    min-height: 70vh;
+    background: linear-gradient(120deg, #4CAF50 0%, #2196F3 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding-top: 80px;
+    padding-bottom: 40px;
+}
+
+.hero-content {
+    padding: 2rem 1rem;
+    background: rgba(0,0,0,0.15);
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.hero-content h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    color: #e0f7fa;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(90deg, #4CAF50 60%, #2196F3 100%);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(76,175,80,0.12);
+    transition: background 0.2s, box-shadow 0.2s;
+    border: none;
+    outline: none;
+}
+
+.cta-button:hover {
+    background: linear-gradient(90deg, #2196F3 0%, #4CAF50 100%);
+    box-shadow: 0 4px 16px rgba(33,150,243,0.12);
+}
+
+section {
+    padding: 4.5rem 10% 3.5rem 10%;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+.features, .status, .rules, .faq, .join, .players { /* Added .players */
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    margin-bottom: 2.5rem;
+}
+
+.features h2, .status h2, .rules h2, .faq h2, .join h2, .players h2 { /* Added .players */
+    text-align: center;
+    margin-bottom: 2.5rem;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #222;
+}
+
+.feature-grid, .status-grid, .rules-grid, .faq-grid, .join-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card, .status-card, .rules-card, .faq-item, .info-card {
+    background: #f8f9fa;
+    padding: 2rem 1.2rem;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.feature-card:hover, .status-card:hover, .rules-card:hover, .faq-item:hover, .info-card:hover {
+    box-shadow: 0 8px 32px rgba(33,150,243,0.10);
+    transform: translateY(-4px) scale(1.03);
+}
+
+.feature-card img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    background: #e3f2fd;
+}
+
+.feature-list, .rules-card ul {
+    list-style: none;
+    margin-top: 1rem;
+    text-align: left;
+    padding-left: 0;
+}
+
+.feature-list li, .rules-card li {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: #333;
+    font-size: 1rem;
+}
+
+.feature-list li:before, .rules-card li:before {
+    content: "•";
+    color: #4CAF50;
+    position: absolute;
+    left: 0;
+}
+
+.status-card i, .rules-card i, .info-card i {
+    font-size: 2.2rem;
+    color: #2196F3;
+    margin-bottom: 1rem;
+}
+
+.status-text.online {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.faq-item h3 {
+    color: #2196F3;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.faq-item p {
+    color: #444;
+    font-size: 1rem;
+}
+
+/* FAQ折叠样式 */
+.faq-item h3 {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-item h3:after {
+    content: '+';
+    font-size: 1.5rem;
+    transition: transform 0.2s;
+}
+
+.faq-item.open h3:after {
+    transform: rotate(45deg);
+}
+
+
+.join-info {
+    margin-bottom: 2rem;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.7rem 1.3rem;
+    background: #2196F3;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 22px;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.social-link i {
+    margin-right: 0.5rem;
+}
+
+.social-link:hover {
+    background: #4CAF50;
+}
+
+/* 页脚样式 */
+footer {
+    background: #232323;
+    color: #fff;
+    padding: 3rem 10% 1rem;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.04);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h3 {
+    margin-bottom: 1rem;
+    color: #4CAF50;
+    font-size: 1.1rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-icons a {
+    color: #fff;
+    font-size: 1.5rem;
+    transition: color 0.2s;
+}
+
+.social-icons a:hover {
+    color: #2196F3;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.95rem;
+    color: #bbb;
+}
+
+/* 自定义弹窗样式 */
+.custom-modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.35);
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.2s;
+}
+.custom-modal.show {
+    display: flex;
+}
+.custom-modal-content {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(33,150,243,0.18);
+    padding: 2.5rem 2rem 2rem 2rem;
+    min-width: 280px;
+    max-width: 90vw;
+    text-align: center;
+    position: relative;
+    animation: modalIn 0.25s cubic-bezier(.4,2,.6,1) 1;
+}
+@keyframes modalIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+.custom-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.3rem;
+    font-size: 2rem;
+    color: #bbb;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.custom-modal-close:hover {
+    color: #2196F3;
+}
+.custom-modal-body {
+    font-size: 1.3rem;
+    color: #222;
+    margin-top: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    word-break: break-all;
+}
+
+/* 在线玩家查询部分的样式 */
+.players {
+    padding: 4.5rem 10% 3.5rem 10%;
+    margin: 0 auto 2.5rem auto;
+    max-width: 1200px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+
+.player-query-container {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.player-query-container .cta-button { /* Re-using cta-button style */
+    margin-bottom: 2.5rem;
+    /* Specific overrides if needed */
+}
+
+.table-responsive {
+    overflow-x: auto; /* For smaller screens */
+    margin-top: 1.5rem;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+#onlinePlayersTable {
+    width: 100%;
+    border-collapse: separate; /* Allows border-radius on cells */
+    border-spacing: 0;
+    background-color: #f8f9fa; /* Light background for the table body */
+    border-radius: 14px;
+    overflow: hidden; /* Ensures border-radius applies to contents */
+}
+
+#onlinePlayersTable thead th {
+    background-color: #2196F3; /* Primary blue for header */
+    color: #fff;
+    padding: 1.2rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1rem;
+    border-bottom: 2px solid #1976D2; /* Darker blue separator */
+}
+
+#onlinePlayersTable tbody tr:nth-child(even) {
+    background-color: #e3f2fd; /* Light blue for even rows */
+}
+#onlinePlayersTable tbody tr:nth-child(odd) {
+    background-color: #ffffff; /* White for odd rows */
+}
+
+#onlinePlayersTable tbody tr:hover {
+    background-color: #cfe8fc; /* Lighter blue on hover */
+    transition: background-color 0.2s ease;
+}
+
+#onlinePlayersTable td {
+    padding: 1rem 1rem; /* More padding for spacious feel */
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0; /* Subtle row separator */
+    color: #333;
+    font-size: 0.95rem;
+}
+
+#onlinePlayersTable tbody tr:last-child td {
+    border-bottom: none; /* No border for the last row's cells */
+}
+
+/* Apply border-radius to table corners */
+#onlinePlayersTable thead th:first-child {
+    border-top-left-radius: 14px;
+}
+#onlinePlayersTable thead th:last-child {
+    border-top-right-radius: 14px;
+}
+#onlinePlayersTable tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 14px;
+}
+#onlinePlayersTable tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 14px;
+}
+
+/* Player count text */
+#playerCountText {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    color: #444;
+    font-weight: bold;
+}
+
+/* 响应式设计 */
+@media (max-width: 900px) {
+    section {
+        padding: 3rem 3% 2.5rem 3%;
+    }
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        padding: 0.5rem 2%;
+    }
+    nav ul {
+        margin-top: 0.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    .feature-grid,
+    .status-grid,
+    .rules-grid,
+    .faq-grid,
+    .join-info {
+        grid-template-columns: 1fr;
+    }
+    .social-links {
+        flex-direction: column;
+        align-items: center;
+    }
+    .welcome-btn {
+        font-size: 1.2rem; /* 移动端按钮字体略小 */
+        padding: 1rem 2.5rem;
+    }
+    #onlinePlayersTable th,
+    #onlinePlayersTable td {
+        padding: 0.7rem 0.5rem; /* 更小的内边距以适应小屏幕 */
+        font-size: 0.85rem;
+    }
+}
